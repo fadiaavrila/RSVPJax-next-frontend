@@ -115,9 +115,7 @@ export default function RSVPForm({ memberType, onSuccess, onChangeMember }: RSVP
   };
 
   return (
-    <section className="form-section" id="form-rsvp">
-      <div className="container">
-        <div className="form-card">
+    <div className="form-card" id="form-rsvp">
           {/* Top accent line already in CSS */}
 
           {/* Selected member badge */}
@@ -322,8 +320,6 @@ export default function RSVPForm({ memberType, onSuccess, onChangeMember }: RSVP
               Data Anda aman dan hanya digunakan untuk keperluan acara JaxLab.
             </p>
           </form>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }

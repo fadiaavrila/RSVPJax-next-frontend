@@ -16,7 +16,7 @@ interface SuccessData {
 export default function Home() {
   const [selectedMember, setSelectedMember] = useState<MemberType | null>(null);
   const [successData, setSuccessData] = useState<SuccessData | null>(null);
-  const formSectionRef = useRef<HTMLDivElement>(null);
+  const formSectionRef = useRef<HTMLElement>(null);
 
   const handleMemberSelect = (type: MemberType) => {
     setSelectedMember(type);
@@ -49,75 +49,118 @@ export default function Home() {
 
       <HeroBanner />
 
-      <section className="section" id="pilih-member">
-        <div className="container">
+      <section className="why-section" id="why-attend">
+        <div className="why-container">
+          <div className="why-content">
+            <div className="why-kicker">
+              <span aria-hidden="true" />
+              <p>Grand Launching FF72 Indonesia</p>
+            </div>
+
+            <h2>Mengapa Harus Hadir di Event Ini?</h2>
+
+            {/* <p className="why-lead">
+              Dapatkan wawasan, inspirasi, dan pengalaman eksklusif untuk
+              mendukung perjalanan hidup sehat yang lebih terarah,
+              berkelanjutan, dan terasa nyata.
+            </p> */}
+
+            <div className="why-list">
+              <div className="why-item">
+                <h3>Edukasi Langsung dari Ahlinya</h3>
+                <p>
+                  Dapatkan insight seputar kesehatan metabolik, pola hidup sehat, 
+                  dan konsep Fat Fasting 72 langsung bersama Dr. Razin.
+                </p>
+              </div>
+
+              <div className="why-item">
+                <h3>Pelajari Strategi Hidup Sehat yang Berkelanjutan</h3>
+                <p>
+                  Temukan cara membangun kebiasaan sehat alami melalui nutrisi yang tepat, 
+                  gaya hidup seimbang, dan pendekatan wellness modern.
+                </p>
+              </div>
+
+              <div className="why-item">
+                <h3>Bergabung dengan Wellness Community</h3>
+                <p>
+                  Terhubung dengan individu yang memiliki tujuan hidup sehat yang sama, 
+                  saling berbagi pengalaman, dan bertumbuh bersama dalam komunitas positif.
+                </p>
+              </div>
+
+              <div className="why-item">
+                <h3>Kenali Gerakan Transformasi Kesehatan JaxLab</h3>
+                <p>
+                  Pelajari bagaimana JaxLab dan Fat Fasting 72 membantu masyarakat Indonesia 
+                  membangun kesehatan yang lebih baik melalui perubahan gaya hidup yang berkelanjutan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="why-media" aria-label="Speaker highlight">
+            <div className="why-portrait-stage">
+              <img
+                src="/dokter-razin.png"
+                alt="Dr. Mohd Razin bin Jaafar"
+                className="why-portrait"
+              />
+            </div>
+
+            <div className="why-speaker-card">
+              <p className="why-speaker-label">Featured Speaker</p>
+              <h3>Dr. Mohd Razin bin Jaafar</h3>
+              <p>MD. RMP. (Founder of Greenzone Malaysia & Fat Fasting protocol)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section member-section" id="pilih-member" ref={formSectionRef}>
+        <div className="container member-section-container">
           <div className="section-header">
-            <span className="section-label">Langkah 1</span>
+            {/* <span className="section-label">Langkah 1</span> */}
             <h2 className="section-title">Pilih Kategori Member</h2>
             <p className="section-description">
               Pilih paket yang sesuai dengan kebutuhanmu
             </p>
           </div>
 
-          <div className="member-grid">
-            <MemberCard
-              type="VIP"
-              selected={selectedMember === "VIP"}
-              onSelect={handleMemberSelect}
-            />
-            <MemberCard
-              type="Reguler"
-              selected={selectedMember === "Reguler"}
-              onSelect={handleMemberSelect}
-            />
+          <div className={`member-rsvp-layout ${selectedMember ? "with-form" : ""}`}>
+            <div className="member-grid">
+              {(!selectedMember || selectedMember === "VIP") && (
+                <MemberCard
+                  type="VIP"
+                  selected={selectedMember === "VIP"}
+                  onSelect={handleMemberSelect}
+                />
+              )}
+              {(!selectedMember || selectedMember === "Reguler") && (
+                <MemberCard
+                  type="Reguler"
+                  selected={selectedMember === "Reguler"}
+                  onSelect={handleMemberSelect}
+                />
+              )}
+            </div>
+
+            {selectedMember && (
+              <div className="member-form-panel">
+                <RSVPForm
+                  memberType={selectedMember}
+                  onSuccess={handleSuccess}
+                  onChangeMember={() => {
+                    setSelectedMember(null);
+                    document.getElementById("pilih-member")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
-
-      <div ref={formSectionRef}>
-        {selectedMember ? (
-          <RSVPForm
-            memberType={selectedMember}
-            onSuccess={handleSuccess}
-            onChangeMember={() => {
-              setSelectedMember(null);
-              document.getElementById("pilih-member")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          />
-        ) : (
-          <section
-            style={{
-              padding: "60px 24px",
-              backgroundColor: "var(--background-section)",
-              textAlign: "center",
-            }}
-          >
-            <div
-              style={{
-                display: "inline-flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 12,
-                padding: "32px 48px",
-                borderRadius: 16,
-                border: "1px dashed #ccc",
-                color: "var(--text-muted)",
-                background: "var(--card-bg)",
-              }}
-            >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
-                <rect x="9" y="3" width="6" height="4" rx="1" />
-                <line x1="9" y1="12" x2="15" y2="12" />
-                <line x1="9" y1="16" x2="13" y2="16" />
-              </svg>
-              <span style={{ fontSize: 14 }}>
-                Pilih kategori member di atas untuk mengisi form RSVP
-              </span>
-            </div>
-          </section>
-        )}
-      </div>
 
       <footer className="footer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
         <p>

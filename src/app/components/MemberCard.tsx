@@ -67,7 +67,12 @@ export default function MemberCard({ type, selected, onSelect }: MemberCardProps
       role="button"
       aria-pressed={selected}
       tabIndex={0}
-      onKeyDown={(e) => e.key === "Enter" && onSelect(type)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(type);
+        }
+      }}
       id={`member-card-${type.toLowerCase()}`}
     >
       <div className="selected-check-ring">
@@ -97,17 +102,6 @@ export default function MemberCard({ type, selected, onSelect }: MemberCardProps
           </li>
         ))}
       </ul>
-
-      <button
-        className="member-select-btn"
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect(type);
-        }}
-        aria-label={`Pilih paket ${type}`}
-      >
-        {selected ? "✓ Dipilih" : `Pilih ${type}`}
-      </button>
     </div>
   );
 }

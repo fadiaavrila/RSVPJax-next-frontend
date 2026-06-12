@@ -1,5 +1,67 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const dDin = localFont({
+  src: [
+    {
+      path: "../../public/fonts/D-DIN.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/D-DIN-Italic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/D-DIN-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-d-din",
+  display: "swap",
+});
+
+const dDinCondensed = localFont({
+  src: [
+    {
+      path: "../../public/fonts/D-DINCondensed.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/D-DINCondensed-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-d-din-condensed",
+  display: "swap",
+});
+
+const dDinExpanded = localFont({
+  src: [
+    {
+      path: "../../public/fonts/D-DINExp.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/D-DINExp-Italic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/D-DINExp-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-d-din-expanded",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "RSVP JaxLab — Daftarkan Kehadiranmu",
@@ -19,21 +81,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html
+      lang="id"
+      className={`${dDin.variable} ${dDinCondensed.variable} ${dDinExpanded.variable}`}
+    >
       <head>
         <link rel="icon" href="/favicon.jpg" type="image/jpeg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
       </head>
-      <body>
+      <body className={dDin.className}>
         {children}
       </body>
     </html>
